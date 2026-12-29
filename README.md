@@ -3,7 +3,7 @@
 </p>
 
 # movidius
-Movidius Neutral Compute Stick
+Movidius Neural Compute Stick
 
 An unmodified copy ("`.ori`") of the Movidius Neural Compute Stick SDK
 (MvNC SDK 1.07.07: Neural Compute Toolkit 1.07.06 + Neural Compute API
@@ -36,7 +36,7 @@ An unmodified copy ("`.ori`") of the Movidius Neural Compute Stick SDK
 ## Requirements
 
 * Movidius Neural Compute Stick (USB)
-* Ubuntu x86-64 host (the redistributable packages are `amd64`; a
+* Legacy Ubuntu 16.04 x86-64 host (the redistributable packages are `amd64`; a
   Raspberry Pi Jessie set is in `ncapi/redist/pi_jessie/`)
 * Python 3 (the toolkit tools are shipped as `.pyc` files and must match the
   Python 3 version they were built for)
@@ -67,7 +67,7 @@ C API examples (from `1.07.07.ori/ncapi/c_examples`):
 
 ```bash
 make                  # builds ncs-check, ncs-threadcheck, ncs-fullcheck (links -lmvnc)
-./ncs-check           # prints usage; pass a compiled graph file to run it
+./ncs-check           # prints usage; pass the network directory, not a graph file
 ```
 
 Python API examples are in `1.07.07.ori/ncapi/py_examples/`
@@ -77,8 +77,11 @@ and compiled).
 
 ## Tests
 
-There is no test suite beyond the SDK's own `make check` (`test_install.py`),
-which needs the toolkit installed and a stick attached.
+The toolkit's `make check` (`test_install.py`) checks the host OS and
+Python dependencies; it does not test a connected stick. It uses the legacy
+`platform.dist()` API removed in Python 3.8. Actual inference and the C API
+examples require the historical SDK installation and the USB device.
+No modern Python or hardware compatibility is implied.
 
 ## Status
 
